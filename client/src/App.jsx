@@ -21,9 +21,11 @@ function App() {
 
   const [price, setPrice] = useState(null);
 
+  const apiUrl = import.meta.env.VITE_APP_URL || "http://localhost:5000";
+
   useEffect(() => {
     axios
-      .get("http://localhost:5000/api/options")
+      .get(`${apiUrl}/api/options`)
       .then((res) => {
         setOptions((prev) => ({
           ...prev,
@@ -48,7 +50,7 @@ function App() {
   const handleSubmit = async () => {
     try {
       const res = await axios.post(
-        "http://localhost:5000/api/predict",
+        `${apiUrl}/api/predict`,
         formData
       );
       setPrice(res.data.predicted_price);
